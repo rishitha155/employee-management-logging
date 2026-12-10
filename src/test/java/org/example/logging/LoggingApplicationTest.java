@@ -1,13 +1,13 @@
+
 package org.example.logging;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class LoggingApplicationTests {
+class LoggingApplicationTest {
 
     @Test
     void contextLoads() {
     }
-
 }
