@@ -28,11 +28,17 @@ jobs:
           distribution: 'zulu'
           cache: maven
 
-      - name: Build and Analyze
+      - name: Build, test and generate JaCoCo report
+        run: mvn -B clean verify
+
+      - name: Verify JaCoCo XML report
+        run: test -f target/site/jacoco/jacoco.xml
+
+      - name: Run SonarQube Cloud analysis
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: >
-          mvn -B verify
-          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          mvn -B
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
           -Dsonar.organization=rishitha155
           -Dsonar.projectKey=rishitha155_employee-management-logging
