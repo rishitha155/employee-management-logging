@@ -13,11 +13,9 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequestMapping("/employees")
 public class EmployeeController {
 
-    // Create Logger object
     private static final Logger logger =
             LoggerFactory.getLogger(EmployeeController.class);
 
-    // Store employee details
     private final Map<Integer, String> employees =
             new ConcurrentHashMap<>();
 
@@ -27,55 +25,55 @@ public class EmployeeController {
             @RequestParam int id,
             @RequestParam String name) {
 
-        logger.info("Received request to add employee: {}", id);
+        logger.info("Received request to add employee. ID: {}", id);
 
         if (employees.containsKey(id)) {
-            logger.warn("Employee already exists with ID: {}", id);
+            logger.warn("Employee already exists. ID: {}", id);
             return "Employee already exists!";
         }
 
         employees.put(id, name);
 
-        logger.info("Employee added successfully: {}", name);
+        logger.info("Employee added successfully. ID: {}", id);
 
         return "Employee added successfully!";
     }
 
-    // Add employee using GET (for browser testing)
+    // Add employee using GET (browser testing)
     @GetMapping("/add")
     public String addEmployeeFromBrowser(
             @RequestParam int id,
             @RequestParam String name) {
 
-        logger.info("Adding employee with ID: {}", id);
+        logger.info("Browser request to add employee. ID: {}", id);
 
         if (employees.containsKey(id)) {
-            logger.warn("Employee already exists: {}", id);
+            logger.warn("Employee already exists. ID: {}", id);
             return "Employee already exists!";
         }
 
         employees.put(id, name);
 
-        logger.info("Employee added successfully: {}", name);
+        logger.info("Employee added successfully. ID: {}", id);
 
         return "Employee added successfully!";
     }
 
-    // Search employee using GET
+    // Search employee
     @GetMapping("/{id}")
     public ResponseEntity<String> getEmployee(
             @PathVariable int id) {
 
-        logger.debug("Searching employee with ID: {}", id);
+        logger.debug("Searching employee. ID: {}", id);
 
         String name = employees.get(id);
 
         if (name == null) {
-            logger.warn("Employee not found with ID: {}", id);
+            logger.warn("Employee not found. ID: {}", id);
             return ResponseEntity.notFound().build();
         }
 
-        logger.info("Employee found: {}", name);
+        logger.info("Employee found. ID: {}", id);
 
         return ResponseEntity.ok(name);
     }
